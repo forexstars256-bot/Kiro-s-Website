@@ -1,0 +1,1118 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030405">
+
+<title>Kiro's Sticker</title>
+
+<style>
+
+/* FONT COOLVETICA RG */
+
+@font-face {
+  font-family: "Coolvetica RG";
+  src: url("./fonts/Coolvetica-RG.otf") format("opentype");
+  font-weight: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --silver: #e5eaf2;
+  --muted: #a7adba;
+  --blue: #1950ed;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: white;
+  font-family: "Coolvetica RG", Arial, sans-serif;
+
+  background:
+    radial-gradient(1px 1px at 10% 15%, white 98%, transparent),
+    radial-gradient(1px 1px at 30% 40%, white 98%, transparent),
+    radial-gradient(1px 1px at 60% 20%, white 98%, transparent),
+    radial-gradient(1px 1px at 80% 60%, white 98%, transparent),
+    radial-gradient(1px 1px at 90% 15%, white 98%, transparent),
+    #030405;
+
+  background-size: 250px 250px;
+}
+
+/* BACKGROUND DECORATION */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  border: 1px solid rgba(220,230,255,.08);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+body::before {
+  width: 700px;
+  height: 200px;
+  top: 180px;
+  right: -450px;
+  transform: rotate(-30deg);
+}
+
+body::after {
+  width: 650px;
+  height: 190px;
+  bottom: -100px;
+  left: -400px;
+  transform: rotate(-30deg);
+}
+
+/* SHOOTING STARS */
+
+.shooting-stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  opacity: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(220,235,255,.8),
+    white
+  );
+
+  filter: drop-shadow(0 0 5px white);
+}
+
+.shooting-star::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 10px white;
+}
+
+.shooting-star:nth-child(1) {
+  top: 15%;
+  left: 80%;
+  animation: shooting 6s infinite;
+}
+
+.shooting-star:nth-child(2) {
+  top: 35%;
+  left: 60%;
+  animation: shooting 7s 2s infinite;
+}
+
+.shooting-star:nth-child(3) {
+  top: 65%;
+  left: 90%;
+  animation: shooting 8s 4s infinite;
+}
+
+.shooting-star:nth-child(4) {
+  top: 80%;
+  left: 35%;
+  animation: shooting 7s 5s infinite;
+}
+
+@keyframes shooting {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) rotate(-32deg);
+  }
+
+  5% {
+    opacity: .9;
+  }
+
+  15% {
+    opacity: 0;
+    transform: translate(-260px,175px) rotate(-32deg);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* PAGE */
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(780px, calc(100% - 30px));
+  margin: auto;
+  padding: 18px 0 60px;
+
+  animation: pageEnter .9s ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LIQUID GLASS */
+
+.glass {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.105),
+    rgba(255,255,255,.018) 45%,
+    rgba(255,255,255,.065)
+  );
+
+  border: 1px solid rgba(218,230,255,.42);
+
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,.22),
+    inset 0 -5px 12px rgba(255,255,255,.10),
+    0 12px 35px rgba(0,0,0,.45),
+    0 0 12px rgba(210,225,255,.12);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    118deg,
+    rgba(255,255,255,.22),
+    transparent 17%,
+    transparent 72%,
+    rgba(255,255,255,.09)
+  );
+}
+
+/* HEADER */
+
+.header {
+  height: 64px;
+  padding: 0 24px;
+  border-radius: 34px;
+
+  display: flex;
+  align-items: center;
+
+  animation: floating 6s ease-in-out infinite;
+}
+
+.brand {
+  font-size: 23px;
+  color: white;
+  text-shadow: 0 1px 5px #000;
+}
+
+/* HERO */
+
+.hero {
+  text-align: center;
+  padding: 32px 10px 24px;
+}
+
+.hero h1 {
+  font-size: clamp(39px,7vw,58px);
+  font-weight: normal;
+
+  color: #e6edf8;
+
+  text-shadow:
+    0 1px 0 white,
+    0 3px 8px black,
+    0 0 18px rgba(210,225,255,.45);
+}
+
+.hero p {
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.glint {
+  width: 125px;
+  height: 2px;
+  margin: 14px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    white,
+    transparent
+  );
+
+  box-shadow: 0 0 12px white;
+}
+
+/* FLOATING */
+
+@keyframes floating {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* UPLOAD */
+
+.upload {
+  min-height: 285px;
+  border-radius: 27px;
+  padding: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  cursor: pointer;
+
+  transition: .25s;
+
+  animation: floating 6s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.upload:hover {
+  border-color: white;
+  box-shadow:
+    0 0 25px rgba(220,235,255,.2),
+    inset 0 0 35px rgba(255,255,255,.07);
+}
+
+.upload.dragging {
+  border-color: white;
+  background: rgba(255,255,255,.1);
+}
+
+.upload-inner {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.cloud {
+  font-family: Arial, sans-serif;
+  font-size: 57px;
+  color: #e9f0ff;
+
+  margin-bottom: 13px;
+
+  text-shadow: 0 0 14px rgba(255,255,255,.6);
+}
+
+.upload h2 {
+  font-size: 25px;
+  font-weight: normal;
+  margin-bottom: 8px;
+}
+
+.upload p {
+  color: #b6bbc6;
+  font-size: 16px;
+}
+
+.pick {
+  margin-top: 19px;
+  padding: 11px 25px;
+
+  color: white;
+  font-size: 17px;
+
+  border-radius: 40px;
+  border: 1px solid rgba(235,242,255,.55);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.22),
+    rgba(25,28,35,.78),
+    rgba(255,255,255,.13)
+  );
+
+  box-shadow:
+    inset 0 2px 5px #ffffff40,
+    inset 0 -3px 7px #ffffff25,
+    0 4px 15px #0009;
+
+  cursor: pointer;
+}
+
+.file-info {
+  color: #dce5f5;
+  font-size: 14px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.preview {
+  display: none;
+  max-width: 100%;
+  max-height: 220px;
+  margin: 20px auto 0;
+  border-radius: 14px;
+  background: black;
+}
+
+/* WATERMARK */
+
+.field {
+  margin-top: 21px;
+}
+
+.field label {
+  display: block;
+  font-size: 19px;
+  margin: 0 0 8px 8px;
+}
+
+.input-wrap {
+  height: 57px;
+  border-radius: 40px;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+
+  animation: floating 6s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+.input-wrap input {
+  width: 100%;
+  min-width: 0;
+
+  color: white;
+  font-size: 17px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+.input-wrap input::placeholder {
+  color: #9ca2ae;
+}
+
+.count {
+  color: #c8ced9;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* CONVERT BUTTON */
+
+.convert {
+  width: 100%;
+  height: 64px;
+  margin-top: 25px;
+
+  border-radius: 42px;
+  border: 1px solid #a8caff;
+
+  color: white;
+  font-size: 21px;
+
+  background: linear-gradient(
+    180deg,
+    #4778ff,
+    #1649ed 48%,
+    #0731b5
+  );
+
+  box-shadow:
+    inset 0 3px 7px #ffffffa8,
+    inset 0 -5px 10px #001b75,
+    0 0 18px #2462ff75,
+    0 9px 20px #0009;
+
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+
+.convert:active {
+  transform: translateY(3px) scale(.99);
+  filter: brightness(.85);
+}
+
+.convert:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+/* PROGRESS */
+
+.progress-shell {
+  display: none;
+  margin-top: 17px;
+  padding: 5px;
+  border-radius: 38px;
+
+  background: linear-gradient(
+    135deg,
+    white,
+    #aeb8c8 45%,
+    white
+  );
+}
+
+.progress-inner {
+  border-radius: 34px;
+  background: #080a0e;
+  padding: 15px 17px;
+  text-align: center;
+}
+
+.progress-title {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.track {
+  height: 13px;
+  border-radius: 20px;
+  background: #242831;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #9eabbf,
+    white,
+    #b9c8df
+  );
+  box-shadow: 0 0 9px white;
+  transition: width .25s;
+}
+
+.progress-note {
+  color: #b9c0cc;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* ERROR POPUP */
+
+.result,
+.login {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0,0,0,.8);
+  backdrop-filter: blur(12px);
+}
+
+.dialog,
+.login-card {
+  width: min(420px,100%);
+  border-radius: 25px;
+  padding: 27px;
+  text-align: center;
+}
+
+.dialog h3,
+.login-card h2 {
+  font-size: 27px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.dialog p,
+.login-card p {
+  color: #d4d8e0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.dialog button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px;
+
+  border-radius: 30px;
+  border: 1px solid #d7deeb;
+
+  background: linear-gradient(#dce3ee,#77818f);
+  color: #080a0d;
+
+  font-size: 19px;
+  cursor: pointer;
+}
+
+/* LOGIN */
+
+.login {
+  z-index: 11;
+}
+
+.login-card {
+  text-align: left;
+}
+
+.login-card h2 {
+  margin-bottom: 8px;
+}
+
+.login-card p {
+  margin-bottom: 20px;
+}
+
+.login-card label {
+  display: block;
+  margin: 14px 0 7px;
+  font-size: 17px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px 17px;
+
+  border-radius: 30px;
+  background: #090b10;
+
+  border: 1px solid #687080;
+  color: white;
+
+  outline: none;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.login-card .convert {
+  margin-top: 20px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+  .page {
+    width: calc(100% - 28px);
+    padding-top: 13px;
+  }
+
+  .header {
+    height: 58px;
+    padding: 0 20px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .hero {
+    padding: 34px 5px 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px,10vw,48px);
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .upload {
+    min-height: 255px;
+    padding: 18px;
+  }
+
+  .cloud {
+    font-size: 52px;
+  }
+
+  .upload h2 {
+    font-size: 23px;
+  }
+
+  .upload p {
+    font-size: 14px;
+  }
+
+  .pick {
+    font-size: 16px;
+    padding: 10px 22px;
+  }
+
+  .field label {
+    font-size: 18px;
+  }
+
+  .input-wrap {
+    height: 53px;
+  }
+
+  .input-wrap input {
+    font-size: 16px;
+  }
+
+  .convert {
+    height: 59px;
+    font-size: 19px;
+    margin-top: 22px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SHOOTING STARS -->
+
+<div class="shooting-stars" aria-hidden="true">
+  <i class="shooting-star"></i>
+  <i class="shooting-star"></i>
+  <i class="shooting-star"></i>
+  <i class="shooting-star"></i>
+</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+
+  <header class="header glass">
+    <div class="brand">Kiro's Sticker</div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <h1>Kiro's Sticker</h1>
+
+    <p>
+      Convert video jadi sticker WhatsApp dengan mudah!
+    </p>
+
+    <div class="glint"></div>
+  </section>
+
+  <!-- UPLOAD -->
+
+  <section class="upload glass" id="uploadArea">
+
+    <div class="upload-inner" id="uploadInner">
+
+      <div class="cloud">☁</div>
+
+      <h2>Masukkan Video di Sini</h2>
+
+      <p>Drag/Drop Video mu</p>
+
+      <button class="pick" id="pickBtn" type="button">
+        ▱ &nbsp; Pilih Video
+      </button>
+
+      <div class="file-info" id="fileInfo"></div>
+
+      <video
+        class="preview"
+        id="preview"
+        controls
+        playsinline>
+      </video>
+
+    </div>
+
+    <input
+      id="videoInput"
+      type="file"
+      accept="video/*"
+      hidden
+    >
+
+  </section>
+
+  <!-- WATERMARK -->
+
+  <section class="field">
+
+    <label for="watermark">
+      Beri Watermark Mu:
+    </label>
+
+    <div class="input-wrap glass">
+
+      <input
+        id="watermark"
+        type="text"
+        maxlength="30"
+        placeholder="(disini isi wm ny)"
+      >
+
+      <span class="count" id="count">
+        0/30
+      </span>
+
+    </div>
+
+  </section>
+
+  <!-- CONVERT -->
+
+  <button class="convert" id="convertBtn" type="button">
+    Start Convert Now!
+  </button>
+
+  <!-- PROGRESS -->
+
+  <section class="progress-shell" id="progressShell">
+
+    <div class="progress-inner">
+
+      <div class="progress-title" id="progressTitle">
+        Process : 0%
+      </div>
+
+      <div class="track">
+        <div class="fill" id="progressFill"></div>
+      </div>
+
+      <div class="progress-note" id="progressNote">
+        Menunggu proses...
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- ERROR POPUP -->
+
+<div class="result" id="errorModal">
+
+  <div class="dialog glass">
+
+    <h3>Gagal!</h3>
+
+    <p>
+      Mungkin Koneksi Internet mu/Masalah Di Video mu/Masalah Dikami mohon di lakukan kembali
+    </p>
+
+    <button id="understandBtn">
+      Mengerti
+    </button>
+
+  </div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="login" id="loginModal">
+
+  <div class="login-card glass">
+
+    <h2>Welcome to Kiro's Sticker</h2>
+
+    <p>
+      Isi nama dan nomor WhatsApp agar hasil stiker
+      bisa dikirim ke nomor tujuan yang benar.
+    </p>
+
+    <label for="userName">Nama</label>
+
+    <input
+      id="userName"
+      maxlength="40"
+      placeholder="Masukkan nama kamu"
+    >
+
+    <label for="userPhone">Nomor WhatsApp</label>
+
+    <input
+      id="userPhone"
+      type="tel"
+      maxlength="16"
+      placeholder="Contoh: 628123456789"
+    >
+
+    <button class="convert" id="saveUser">
+      Mengerti!
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+/* ELEMENTS */
+
+const $ = id => document.getElementById(id);
+
+let selectedFile = null;
+let previewUrl = null;
+
+/* USER LOGIN */
+
+function getUser() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("kiroStickerUser") || "null"
+    );
+  } catch {
+    return null;
+  }
+}
+
+function showLogin() {
+  if (!getUser()) {
+    $("loginModal").style.display = "flex";
+  }
+}
+
+$("saveUser").addEventListener("click", () => {
+
+  const name = $("userName").value.trim();
+
+  const phone = $("userPhone")
+    .value.trim()
+    .replace(/[^\d+]/g, "");
+
+  if (name.length < 2) {
+    alert("Nama minimal 2 karakter.");
+    return;
+  }
+
+  if (!/^\+?\d{9,16}$/.test(phone)) {
+    alert("Nomor WhatsApp belum valid. Gunakan kode negara, contoh 62812...");
+    return;
+  }
+
+  localStorage.setItem(
+    "kiroStickerUser",
+    JSON.stringify({ name, phone })
+  );
+
+  $("loginModal").style.display = "none";
+
+});
+
+showLogin();
+
+/* UPLOAD */
+
+function chooseFile() {
+  $("videoInput").click();
+}
+
+$("pickBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  chooseFile();
+});
+
+$("uploadArea").addEventListener("click", e => {
+
+  if (
+    e.target.closest("button") ||
+    e.target.closest("video")
+  ) return;
+
+  chooseFile();
+
+});
+
+$("videoInput").addEventListener("change", e => {
+  setFile(e.target.files[0]);
+});
+
+function setFile(file) {
+
+  if (!file) return;
+
+  if (!file.type.startsWith("video/")) {
+    alert("Pilih file video yang valid.");
+    return;
+  }
+
+  selectedFile = file;
+
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+  }
+
+  previewUrl = URL.createObjectURL(file);
+
+  $("preview").src = previewUrl;
+
+  $("preview").style.display = "block";
+
+  $("fileInfo").textContent =
+    file.name + " · " +
+    (file.size / 1024 / 1024).toFixed(2) +
+    " MB";
+
+}
+
+/* DRAG AND DROP */
+
+["dragenter", "dragover"].forEach(type => {
+
+  $("uploadArea").addEventListener(type, e => {
+
+    e.preventDefault();
+
+    $("uploadArea").classList.add("dragging");
+
+  });
+
+});
+
+["dragleave", "drop"].forEach(type => {
+
+  $("uploadArea").addEventListener(type, e => {
+
+    e.preventDefault();
+
+    $("uploadArea").classList.remove("dragging");
+
+  });
+
+});
+
+$("uploadArea").addEventListener("drop", e => {
+
+  setFile(e.dataTransfer.files[0]);
+
+});
+
+/* WATERMARK COUNTER */
+
+$("watermark").addEventListener("input", () => {
+
+  $("count").textContent =
+    $("watermark").value.length + "/30";
+
+});
+
+/* CONVERT BUTTON */
+
+$("convertBtn").addEventListener("click", () => {
+
+  if (!getUser()) {
+    showLogin();
+    return;
+  }
+
+  if (!selectedFile) {
+    alert("Masukkan video terlebih dahulu.");
+    return;
+  }
+
+  const button = $("convertBtn");
+
+  button.disabled = true;
+
+  button.textContent = "Processing...";
+
+  /*
+    BACKEND BELUM TERHUBUNG.
+
+    Jangan menampilkan progress palsu.
+    Nanti progress asli akan berasal dari backend Baileys.
+  */
+
+  alert(
+    "Upload berhasil disiapkan. Backend convert dan WhatsApp belum terhubung."
+  );
+
+  button.disabled = false;
+
+  button.textContent = "Start Convert Now!";
+
+});
+
+/* ERROR RESET */
+
+$("understandBtn").addEventListener("click", () => {
+
+  $("errorModal").style.display = "none";
+
+  selectedFile = null;
+
+  $("videoInput").value = "";
+
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+  }
+
+  previewUrl = null;
+
+  $("preview").removeAttribute("src");
+
+  $("preview").style.display = "none";
+
+  $("fileInfo").textContent = "";
+
+});
+
+</script>
+
+</body>
+</html>
